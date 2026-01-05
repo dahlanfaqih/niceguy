@@ -1,0 +1,278 @@
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Segoe UI",sans-serif;background:linear-gradient(135deg,#ffc0cb,#ffb6c1);color:#4a1c40;overflow-y:auto;scroll-behavior:smooth;perspective:1200px;}
+body.locked{overflow:hidden;}
+button#music-toggle{position:fixed;top:10px;right:10px;z-index:20;padding:10px 15px;background:#ec4899;color:#fff;border:none;border-radius:999px;cursor:pointer;}
+
+/* Overlay / Letter */
+.overlay{position:fixed;inset:0;background:rgba(255,182,193,0.95);display:flex;justify-content:center;align-items:center;z-index:10;flex-direction:column;}
+.letter{background:linear-gradient(to bottom,#fff,#ffc0cb);border-radius:20px;width:350px;padding:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3);transform-style:preserve-3d;transition:transform 0.8s;}
+.letter-header{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:10px;}
+.love-icon{font-size:2.5rem;animation:heartbeat 1s infinite;cursor:pointer;}
+@keyframes heartbeat{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+input[type="password"]{padding:10px;width:60%;margin:10px;border-radius:12px;border:2px solid #ec4899;}
+button{margin-top:10px;padding:10px 20px;border-radius:999px;border:none;background:#ec4899;color:white;cursor:pointer;transition:transform 0.2s;font-size:1rem;}
+button:hover{transform:scale(1.1);}
+.game-btn{font-size:1.2rem;padding:15px 30px;}
+
+/* Slides */
+section{padding:40px 20px;max-width:700px;margin:40px auto;text-align:center;background:#ffe6f0;border-radius:20px;transform-style:preserve-3d;transition:opacity 0.8s, transform 0.8s;opacity:1;}
+.slide-section.no-box{background:transparent;padding:40px 20px;max-width:700px;margin:40px auto;text-align:center;color:#4a1c40;text-shadow:1px 1px 3px rgba(255,255,255,0.7);border-radius:12px;overflow-y:auto;max-height:80vh;transition:opacity 0.8s;}
+.slide-section.no-box::-webkit-scrollbar{display:none;}
+.slide-section.no-box{-ms-overflow-style:none;scrollbar-width:none;}
+
+/* Matching Cards */
+#game-board{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:20px;perspective:800px;}
+.card{background:#ffb6c1;border-radius:12px;height:100px;display:flex;align-items:center;justify-content:center;font-size:2rem;cursor:pointer;transform-style:preserve-3d;transition:transform 0.6s;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+.card.flipped{transform:rotateY(180deg);}
+.card .front,.card .back{position:absolute;width:100%;height:100%;backface-visibility:hidden;display:flex;align-items:center;justify-content:center;border-radius:12px;}
+.card .back{transform:rotateY(180deg);}
+.found{pointer-events:none;background:#ffc0cb;}
+
+/* Love Click */
+#love-click{font-size:6rem;cursor:pointer;transition:transform 0.2s;position:relative;z-index:5;}
+
+/* Floating Photos & Background */
+#floating-photos{position:fixed;inset:0;z-index:-2;pointer-events:none;will-change: transform;}
+.floating-photo{position:absolute;width:50px;height:50px;background-size:cover;background-position:center;border-radius:16px;opacity:0.25;animation:float 12s ease-in-out infinite;}
+@keyframes float{0%{transform:translateY(0);}50%{transform:translateY(-30px);}100%{transform:translateY(0);}}
+body::before{content:"";position:fixed;inset:0;background: var(--bg-url) center/cover no-repeat;z-index:-3;opacity:0.35;filter:blur(2px);transition: background 1s ease;}
+
+/* Sprinkle */
+.sprinkle{position:fixed;pointer-events:none;font-size:18px;animation: float 8s linear infinite;z-index:-1;}
+.sprinkle.heart{color:#ff69b4;}
+.sprinkle.star{color:#fff8dc;}
+html, body{
+  margin:0;
+  padding:0;
+  height:100%;
+  font-family:"Segoe UI",sans-serif;
+  background:linear-gradient(135deg,#ffc0cb,#ffb6c1);
+  color:#4a1c40;
+  overflow-y:auto;
+}
+
+body.locked{
+  overflow:hidden;
+}
+
+/* PIN overlay fix center */
+#love-pin-overlay{
+  position:fixed;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  background:rgba(255,182,193,0.95);
+  z-index:10;
+}
+
+/* Letter di tengah overlay */
+.letter{
+  background:linear-gradient(to bottom,#fff,#ffc0cb);
+  border-radius:20px;
+  width:350px;
+  max-width:90%;
+  padding:20px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,0.3);
+  transform-style:preserve-3d;
+}
+/* Tombol hover romantis */
+button:hover {
+  transform: scale(1.1) rotate(-2deg);
+  box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+}
+
+/* Letter PIN overlay: subtle shadow & glow */
+.letter {
+  box-shadow: 0 10px 30px rgba(255,105,180,0.3), 0 0 20px rgba(255,182,193,0.2);
+}
+
+/* Floating photos: lebih dreamy */
+.floating-photo{
+  opacity:0.2;
+  filter: drop-shadow(0 0 8px rgba(255,182,193,0.5));
+}
+
+/* Sprinkle lebih estetik */
+.sprinkle{
+  font-size:20px;
+  animation-timing-function:ease-in-out;
+  opacity:0.7;
+}
+
+/* Slide no-box: gradient text + subtle shadow */
+.slide-section.no-box h2, .slide-section.no-box p{
+  background: linear-gradient(45deg,#ffb6c1,#ffc0cb,#ffe6f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:1px 1px 2px rgba(255,182,193,0.5);
+}
+
+/* Love click akhir: glow effect */
+#love-click{
+  text-shadow:0 0 20px #ff69b4, 0 0 40px #ffb6c1;
+  animation: heartbeat 1.2s infinite;
+}
+
+/* Matching cards pastel dreamy */
+.card{
+  background: linear-gradient(135deg,#ffd6e0,#ffb6c1);
+  box-shadow: 0 5px 15px rgba(255,105,180,0.2);
+  font-size:2rem;
+}
+/* Slide no-box: kalimat terbaca */
+.slide-section.no-box p {
+  color: #4a1c40; /* ungu gelap, lebih terbaca */
+  text-shadow: 1px 1px 2px rgba(255, 182, 193, 0.4); /* tetap dreamy */
+  background: none; /* hapus gradient supaya teks terbaca */
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+  font-size:1.1rem;
+  line-height:1.6;
+  margin:10px 0;
+}
+
+/* Slide no-box: judul tetap gradient estetik */
+.slide-section.no-box h2 {
+  background: linear-gradient(45deg,#ffb6c1,#ffc0cb,#ffe6f0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:1px 1px 2px rgba(255,182,193,0.5);
+}
+
+/* Slide h1 (reveal surprise) */
+#reveal-surprise h1 {
+  color:#2a0221;
+  text-shadow: 2px 2px 6px rgba(255,182,193,0.5);
+}
+
+/* Flashback / love reason / photobooth text */
+#love-reason p, #flashback-story p, #photobooth-invite p {
+  color:#22011b;
+  text-shadow:1px 1px 2px rgba(255,182,193,0.3);
+}
+/* Semua slide: judul & kalimat terbaca */
+.slide-section h1,
+.slide-section h2 {
+  color: #2c0223; /* ungu gelap, tetap elegan */
+  text-shadow: 1px 1px 4px rgba(255,182,193,0.4); /* efek dreamy */
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+/* Paragraf */
+.slide-section p {
+  color: #330128; /* ungu gelap */
+  text-shadow: 1px 1px 2px rgba(255,182,193,0.3);
+  line-height: 1.6;
+  font-size: 1.1rem;
+  margin:10px 0;
+}
+
+/* Slide no-box: tetap scrollable & transparent background */
+.slide-section.no-box {
+  background: rgba(255,255,255,0.1); /* semi-transparan lembut */
+  padding: 40px 20px;
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+/* Semua judul & paragraf di semua slide */
+section h1, section h2, section p {
+  color: hsl(313, 95%, 9%); /* ungu gelap, terbaca di semua background */
+  text-shadow: 1px 1px 3px rgba(255,182,193,0.4); /* efek romantis tapi terbaca */
+}
+
+/* Slide no-box: semi-transparan agar teks jelas */
+.slide-section.no-box {
+  background: rgba(255,255,255,0.15); /* ringan, transparan */
+  padding: 40px 20px;
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+/* Jika ingin lebih kontras untuk judul flashback / love reason */
+#flashback-story h2, #love-reason h2 {
+  color:#2d0124;
+  text-shadow:2px 2px 5px rgba(255,182,193,0.5);
+}
+/* Background pseudo-element menggunakan CSS variable supaya JS bisa ubah */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--bg-url, url('images/pic1.jpeg')) center/cover no-repeat;
+  z-index: -3;
+  opacity: 0.35; /* transparan supaya teks terbaca */
+  filter: blur(2px); /* blur hanya background */
+  transition: background 1s ease, opacity 1s ease;
+}
+
+/* Slide no-box: semi-transparent background agar teks terlihat */
+.slide-section.no-box {
+  background: rgba(255,255,255,0.15);
+  padding: 40px 20px;
+  max-width: 700px;
+  margin: 40px auto;
+  text-align: center;
+  border-radius: 12px;
+  overflow-y: auto;
+  max-height: 80vh;
+}
+
+/* Background pseudo-element */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: var(--bg-url, url('images/pic1.jpeg')) center/cover no-repeat;
+  z-index: -3;
+  opacity: 0.45; /* sedikit lebih terang supaya terlihat */
+  filter: blur(1px); /* blur dikurangi agar foto lebih jelas */
+  transition: background 1s ease, opacity 1s ease;
+}
+
+/* Semua slide: judul lebih jelas */
+section h1, section h2 {
+  color: #330128; /* ungu gelap */
+  text-shadow: 2px 2px 6px rgba(255,182,193,0.5); /* dreamy tapi kontras */
+}
+
+/* Slide no-box: judul & paragraf */
+.slide-section.no-box h2 {
+  color: #330128;
+  text-shadow: 2px 2px 6px rgba(255,182,193,0.5);
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+}
+
+.slide-section.no-box p {
+  color: #330128; /* lebih gelap agar terbaca */
+  text-shadow: 1px 1px 3px rgba(255,182,193,0.4);
+  background: none; /* hilangkan gradient agar teks terbaca */
+  -webkit-background-clip: unset;
+  -webkit-text-fill-color: unset;
+}
+/* === Opening Flicker Effect === */
+#opening-flicker {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+#opening-flicker.hidden {
+  opacity: 0;
+}

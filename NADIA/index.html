@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy 22th Birthday 💖</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+<div id="opening-flicker"></div>
+
+<!-- Background Music -->
+<audio id="bg-music" src="music/lagu.mp3" loop></audio>
+<button id="music-toggle">Pause Music ⏸️</button>
+
+<!-- Floating Photos & Sprinkle -->
+<div id="floating-photos"></div>
+
+<!-- 1. Love PIN Overlay -->
+<div id="love-pin-overlay" class="overlay">
+  <div class="letter">
+    <div class="letter-header">
+      <div class="love-icon">💖</div>
+      <h2>Surprise Inside!</h2>
+    </div>
+    <div class="letter-body">
+      <p>Klik hati untuk masuk</p>
+      <input type="password" id="pin-input" placeholder="PIN">
+      <button id="pin-submit">Enter</button>
+      <p id="pin-feedback"></p>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Mini Game Unlock -->
+<section id="mini-game-section" class="slide-section" style="display:none;">
+  <h2>Play a little game to unlock your surprise 💖</h2>
+  <button id="start-mini-game" class="game-btn">Start Game</button>
+</section>
+
+<!-- 3. Matching Card Game -->
+<section id="matching-game" class="slide-section" style="display:none;">
+  <h2>Let's play a little game! Tap two cards to find the matching pairs 💌</h2>
+  <div id="game-board"></div>
+  <p id="game-feedback"></p>
+</section>
+
+<!-- 4. Love Reason -->
+<section id="love-reason" class="slide-section no-box" style="display:none;">
+  <h2>Kenapa aku mencintaimu?</h2>
+    <p>
+Setiap hal kecil darimu selalu mampu membuatku tersenyum tanpa sadar, Nadia 💖.  
+Bukan karena hal besar, tapi justru karena momen-momen sederhana yang kita lewati bersama, yang entah bagaimana selalu terasa hangat di hatiku.<br><br>
+Aku masih ingat dengan jelas saat aku mengajakmu makan baso.  
+Kamu sedang memakai daster, habis menangis, dan sebenarnya sedang marah.  
+Tapi walau begitu, kamu tetap mau ikut denganku.  
+Aku mengajakmu karena aku tahu kamu sedang tidak baik-baik saja, dan aku hanya ingin kamu merasa ditemani.  
+Pulangnya kita malah kehujanan, dan anehnya, momen itu justru terasa lucu dan berkesan 😆.<br><br>
+Aku juga tidak pernah lupa first date kita = makan pecel lele di belakang kampus.  
+Tempatnya sederhana, makanannya biasa saja, tapi saat itu aku merasa ada sesuatu yang berbeda.  
+Dari situlah aku mulai yakin, bahwa bersamamu, hal sesederhana apa pun bisa terasa spesial.  
+Tertawa kecil, cerita seadanya, dan rasa nyaman yang perlahan tumbuh tanpa kita sadari.<br><br>
+Aku bangga padamu, pada caramu bertahan, berjuang, dan tetap melangkah meski lelah.  
+Aku percaya kamu bisa menghadapi semua tantangan yang ada di depanmu, dan aku bahagia bisa berada di sampingmu, bukan hanya di hari senang, tapi juga saat kamu rapuh.<br><br>
+Setiap langkahmu berarti bagiku.  
+Aku bersyukur bisa hadir di hidupmu hingga hari ini, menyaksikan kamu tumbuh, berjuang, dan bermimpi, tepat di ulang tahunmu yang ke-22 🌸✨.<br><br>
+Semoga semua mimpimu satu per satu tercapai,  
+sidangmu lancar, wisudamu mulus,  
+dan semoga, di mana pun hidup membawamu nanti,  
+kamu selalu merasa dicintai - termasuk olehku.
+</p>
+  <button class="next-btn">Lanjut</button>
+</section>
+
+<!-- 5. Selamat Ulang Tahun -->
+<section id="reveal-surprise" class="slide-section no-box" style="display:none;">
+  <h1>🎉 Selamat Ulang Tahun, Nadia! 🎉</h1>
+  <p>
+Hari ini adalah hari yang sangat spesial, karena hari ini dunia pernah menghadirkan kamu, Nadia 💖.  
+Dan aku ingin kamu tahu, betapa berharganya dirimu untukku, bukan hanya di hari ini, tapi di setiap hari yang kita lewati bersama.<br><br>
+Di usia ke-22 ini, semoga setiap langkahmu selalu ditemani tawa, kebahagiaan, dan rasa tenang.  
+Semoga setiap usaha yang kamu lakukan, sekecil apa pun, berujung pada hal-hal baik yang kamu harapkan.  
+Aku berharap kamu tidak hanya sukses dalam apa yang kamu kejar, tapi juga bahagia dalam menjalaninya.<br><br>
+Jika suatu hari kamu merasa lelah, ragu, atau ingin menyerah, ingatlah bahwa kamu tidak sendirian.  
+Aku akan selalu ada, menemani langkahmu, mendengarkan ceritamu, dan menjadi tempat pulangmu ketika dunia terasa berat.<br><br>
+Semoga kamu selalu diberi kesehatan, kekuatan, dan keberanian untuk bermimpi lebih tinggi.  
+Semoga sidangmu berjalan lancar, wisudamu disegerakan, dan semua harapan yang kamu simpan di hatimu satu per satu menemukan jalannya sendiri.<br><br>
+Terima kasih telah menjadi dirimu yang hangat, tulus, dan apa adanya.  
+Terima kasih sudah hadir di hidupku, mengajarkanku banyak hal tentang sabar, perhatian, dan cinta.<br><br>
+Selamat ulang tahun yang ke-22, Nadia 🌸✨  
+Semoga hari ini menjadi awal dari banyak cerita indah yang akan kita tulis bersama.
+</p>
+  <button class="next-btn">Next</button>
+</section>
+
+<!-- 6. Photobooth -->
+<section id="photobooth-invite" class="slide-section" style="display:none;">
+  <h2>Photobooth Time 📸</h2>
+  <p>
+Save the date ✨<br>
+6 Januari 2026 — 18.30<br>
+Aku akan menjemputmu di kos,<br>
+dan kita biarkan malam itu bercerita 💖
+</p>
+
+  <button class="next-btn">Next</button>
+</section>
+
+<!-- 7. Flashback Storytelling -->
+<section id="flashback-story" class="slide-section no-box" style="display:none;">
+  <h2>Flashback 💖</h2>
+<p>
+Dulu, semua ini berawal dari hal-hal yang sederhana.  
+Kita mulai dekat lewat Gojek juga dari antar makanan, hal-hal kecil yang awalnya terasa biasa saja, tapi perlahan menjadi berarti.<br><br>
+Aku ingat bagaimana aku mengantarmu makan, menunggumu, dan menemanimu tanpa banyak kata.  
+Lalu ada momen jemput kamu untuk print peta A3, meminjam pensil warna biru muda, dan mengatur semuanya bersama.  
+Saat itu kita mungkin tidak sadar, tapi kebersamaan kecil itu sedang menumbuhkan rasa yang perlahan semakin dalam.<br><br>
+Setiap perjalanan, setiap obrolan singkat, dan setiap tawa kecil terasa begitu tulus.  
+Bukan tentang ke mana kita pergi, tapi tentang dengan siapa aku berada.  
+Dari situlah aku mulai merasa nyaman, merasa ingin selalu ada di sekitarmu, dan tanpa sadar mulai menyimpanmu di hatiku.<br><br>
+Semua kenangan itu mungkin terlihat sederhana bagi orang lain,  
+tapi bagiku, justru di situlah arti kedekatan kita tumbuh.  
+Dari hal-hal kecil yang kita jalani bersama, sampai akhirnya aku sadar bahwa kebersamaan ini bukan lagi sekadar kebetulan,  
+melainkan sesuatu yang ingin aku jaga.
+</p>
+  <button class="next-btn">Next</button>
+</section>
+
+<!-- 8. Love Explosion Slide -->
+<section id="love-explosion" class="slide-section" style="display:none;">
+  <h1>💖 Klik aku 💖</h1>
+  <div id="love-click">💖</div>
+</section>
+
+<script src="script.js" defer></script>
+</body>
+</html>
